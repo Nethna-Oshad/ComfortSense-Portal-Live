@@ -1,69 +1,207 @@
-import Image from "next/image";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Navbar } from "@/components/navbar";
+import { Hero } from "@/components/hero";
+import { Section } from "@/components/section";
+import { Reveal } from "@/components/reveal";
+import { DownloadGrid } from "@/components/download-grid";
+import { GalleryGrid } from "@/components/gallery-grid";
+import { TeamGrid } from "@/components/team-grid";
+import { ContactForm } from "@/components/contact-form";
+import { Footer } from "@/components/footer";
+import {
+  site,
+  domain,
+  tools,
+  milestones,
+  documents,
+  presentations,
+  gallery,
+  team,
+  type Status,
+} from "@/data/content";
 
-export default function Home() {
+const statusStyle: Record<Status, string> = {
+  Completed: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25",
+  "In progress": "bg-[#00b4d8]/15 text-[#0077b6] dark:text-[#4ee1ff] border border-[#00b4d8]/30",
+  Pending: "bg-slate-500/10 text-muted border border-border",
+};
+
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+
+        {/* DOMAIN */}
+        <Section
+          id="domain"
+          band
+          label="01 Domain"
+          title="Project Scope"
+          subtitle="Research background, identified gap, problem statement, objectives, and methodology."
+        >
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {domain.map((d, i) => (
+              <Reveal key={d.title} delay={i * 0.05}>
+                <div className="card h-full p-6">
+                  <span className="font-mono text-sm font-bold text-secondary">0{i + 1}</span>
+                  <h3 className="mt-2 text-xl font-bold text-primary">{d.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{d.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* TOOLS */}
+        <Section
+          id="tools"
+          label="02 Technology"
+          title="Tools and Frameworks"
+          subtitle="Edge sensing hardware, machine learning pipelines, cloud backend, and user applications."
+        >
+          <div className="grid gap-6 md:grid-cols-2">
+            {tools.map((g, i) => (
+              <Reveal key={g.group} delay={i * 0.05}>
+                <div className="card h-full p-6">
+                  <h3 className="text-lg font-bold text-primary">{g.group}</h3>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {g.items.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-border bg-band px-3.5 py-1.5 text-xs font-semibold text-secondary transition hover:border-secondary hover:bg-secondary hover:text-white"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* MILESTONES */}
+        <Section
+          id="milestones"
+          band
+          label="03 Milestones"
+          title="Assessments and Progress"
+          subtitle="Key project evaluations, timelines, mark allocations, and current completion status."
+        >
+          <div className="timeline space-y-5 pl-7">
+            {milestones.map((m, i) => (
+              <Reveal key={m.title} delay={i * 0.06}>
+                <div className="relative">
+                  <span
+                    className={`absolute -left-[37px] top-7 h-4 w-4 rounded-full ring-4 ring-band ${
+                      m.status === "Completed"
+                        ? "bg-emerald-500"
+                        : m.status === "In progress"
+                          ? "bg-[#00b4d8]"
+                          : "bg-border"
+                    }`}
+                  />
+                  <div className="card p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="text-lg font-bold text-primary">{m.title}</h3>
+                      <span
+                        className={`rounded-full px-3 py-1 font-mono text-xs font-semibold ${statusStyle[m.status]}`}
+                      >
+                        {m.status}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{m.desc}</p>
+                    <div className="mt-4 flex flex-wrap items-center gap-5 font-mono text-xs">
+                      <span className="inline-flex items-center gap-1.5 text-muted">
+                        <Clock size={14} className="text-secondary" /> {m.date}
+                      </span>
+                      <span className="font-semibold text-secondary">{m.marks} marks</span>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* DOCUMENTS */}
+        <Section
+          id="documents"
+          label="04 Documents"
+          title="Project Documents"
+          subtitle="Downloadable charters, proposals, checklists, and finalized research reports."
+        >
+          <DownloadGrid items={documents} icon="doc" />
+        </Section>
+
+        {/* PRESENTATIONS */}
+        <Section
+          id="presentations"
+          band
+          label="05 Presentations"
+          title="Assessment Slides"
+          subtitle="Presentation decks delivered across each stage of the project."
+        >
+          <DownloadGrid items={presentations} icon="slide" />
+        </Section>
+
+        {/* GALLERY */}
+        <Section
+          id="gallery"
+          label="06 Gallery"
+          title="Project Photos"
+          subtitle="Click any photo to view full screen."
+        >
+          <GalleryGrid items={gallery} />
+        </Section>
+
+        {/* TEAM */}
+        <Section
+          id="team"
+          band
+          label="07 Research Team"
+          title="Meet the Team"
+          subtitle="Click any member photo to view their full profile."
+        >
+          <TeamGrid members={team} />
+        </Section>
+
+        {/* CONTACT */}
+        <Section
+          id="contact"
+          label="08 Contact"
+          title="Get in Touch"
+          subtitle="Reach out to the ComfortSense team regarding our research, hardware, or collaboration."
+        >
+          <div className="grid gap-8 lg:grid-cols-5">
+            <Reveal className="space-y-4 lg:col-span-2">
+              {[
+                { icon: Mail, label: "Email", value: site.email },
+                { icon: MapPin, label: "University", value: site.address },
+                { icon: Phone, label: "Phone", value: site.phone },
+              ].map((c) => (
+                <div key={c.label} className="card flex items-start gap-4 p-5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                    <c.icon size={20} />
+                  </span>
+                  <div>
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
+                      {c.label}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-primary">{c.value}</p>
+                  </div>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal className="lg:col-span-3" delay={0.08}>
+              <ContactForm />
+            </Reveal>
+          </div>
+        </Section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
