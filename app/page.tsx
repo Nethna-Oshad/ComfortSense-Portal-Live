@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, FolderKanban, Mail, MapPin, Phone, Users } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { Section } from "@/components/section";
@@ -13,6 +13,7 @@ import {
   domain,
   tools,
   milestones,
+  individualProposals,
   documents,
   presentations,
   gallery,
@@ -22,7 +23,7 @@ import {
 
 const statusStyle: Record<Status, string> = {
   Completed: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25",
-  "In progress": "bg-[#00b4d8]/15 text-[#0077b6] dark:text-[#4ee1ff] border border-[#00b4d8]/30",
+  "In progress": "bg-[#00b4d8]/15 text-[#0077b6] dark:text-[#90e0ef] border border-[#00b4d8]/30",
   Pending: "bg-slate-500/10 text-muted border border-border",
 };
 
@@ -70,7 +71,7 @@ export default function Page() {
                     {g.items.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-border bg-band px-3.5 py-1.5 text-xs font-semibold text-secondary transition hover:border-secondary hover:bg-secondary hover:text-white"
+                        className="rounded-full border border-border bg-band px-3.5 py-1.5 text-xs font-semibold text-secondary transition hover:border-secondary hover:bg-secondary hover:text-white dark:hover:text-[#03045e]"
                       >
                         {t}
                       </span>
@@ -126,14 +127,48 @@ export default function Page() {
           </div>
         </Section>
 
-        {/* DOCUMENTS */}
+        {/* DOCUMENTS (INDIVIDUAL PROPOSALS + GROUP DELIVERABLES) */}
         <Section
           id="documents"
           label="04 Documents"
           title="Project Documents"
-          subtitle="Downloadable charters, proposals, checklists, and finalized research reports."
+          subtitle="Individual member proposals, research paper, checklists, and finalized reports."
         >
-          <DownloadGrid items={documents} icon="doc" />
+          {/* Sub-group A: 4 Individual Member Proposals */}
+          <div className="mb-12">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/12 text-secondary">
+                  <Users size={17} />
+                </span>
+                <h3 className="text-xl font-bold text-primary">
+                  Individual Project Proposals (4 Members)
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-muted">
+                SLIIT Student IDs • Ready for Download
+              </span>
+            </div>
+            <DownloadGrid items={individualProposals} icon="proposal" />
+          </div>
+
+          {/* Sub-group B: Group Research Documents & Reserved Upload Slots */}
+          <div>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/12 text-secondary">
+                  <FolderKanban size={17} />
+                </span>
+                <h3 className="text-xl font-bold text-primary">
+                  Group Deliverables &amp; Research Paper
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-muted">
+                Updated as milestones complete
+              </span>
+            </div>
+            <DownloadGrid items={documents} icon="doc" />
+          </div>
         </Section>
 
         {/* PRESENTATIONS */}

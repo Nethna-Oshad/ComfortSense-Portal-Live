@@ -95,72 +95,135 @@ export const milestones: {
   {
     title: "Final Assessment",
     desc: "End-to-end live system evaluation, final research paper, and complete documentation submission.",
-    date: "May 2026",
+    date: "May 2027",
     marks: "40%",
     status: "Pending",
   },
   {
     title: "Final Viva",
     desc: "Oral defense of the completed ComfortSense research project before the evaluation panel.",
-    date: "May 2026",
+    date: "June 2027",
     marks: "20%",
     status: "Pending",
   },
 ];
 
-export const documents = [
+export interface DownloadItem {
+  title: string;
+  desc: string;
+  href: string;
+  fileName: string;
+  available: boolean;
+  tag?: string;
+}
+
+/* INDIVIDUAL MEMBER PROPOSALS (4 MEMBERS) */
+export const individualProposals: DownloadItem[] = [
+  {
+    title: "Chiranjeewa Peellawatta",
+    tag: "IT23347908",
+    desc: "Individual Project Proposal — Component design, methodology, and implementation plan.",
+    href: "/docs/proposal/IT23347908.pdf",
+    fileName: "ComfortSense-Proposal-IT23347908.pdf",
+    available: true,
+  },
+  {
+    title: "Sihara Edirisinghe",
+    tag: "IT23416512",
+    desc: "Individual Project Proposal — Component design, methodology, and implementation plan.",
+    href: "/docs/proposal/IT23416512.pdf",
+    fileName: "ComfortSense-Proposal-IT23416512.pdf",
+    available: true,
+  },
+  {
+    title: "Vinuja Mahakumbura",
+    tag: "IT23321472",
+    desc: "Individual Project Proposal — Component design, methodology, and implementation plan.",
+    href: "/docs/proposal/IT23321472.pdf",
+    fileName: "ComfortSense-Proposal-IT23321472.pdf",
+    available: true,
+  },
+  {
+    title: "Nethna Oshad",
+    tag: "IT23387430",
+    desc: "Individual Project Proposal — Component design, methodology, and implementation plan.",
+    href: "/docs/proposal/IT23387430.pdf",
+    fileName: "ComfortSense-Proposal-IT23387430.pdf",
+    available: true,
+  },
+];
+
+/* GROUP DOCUMENTS (WITH RESERVED UPLOAD SLOTS) */
+export const documents: DownloadItem[] = [
   {
     title: "Project Charter",
     desc: "Initial scope, objectives, timeline, and stakeholder plan.",
     href: "/docs/project-charter.pdf",
-  },
-  {
-    title: "Proposal Document",
-    desc: "Detailed research proposal covering background, gap, and methodology.",
-    href: "/docs/project-proposal.pdf",
+    fileName: "ComfortSense-Project-Charter.pdf",
+    available: true,
   },
   {
     title: "Checklist Documents",
     desc: "Assessment submission forms, progress logs, and verification checklists.",
     href: "/docs/checklist-documents.pdf",
+    fileName: "ComfortSense-Checklist-Documents.pdf",
+    available: false, // Change to true once uploaded
+  },
+  {
+    title: "Research Paper",
+    desc: "IEEE-format conference/journal paper presenting ComfortSense architecture and results.",
+    href: "/docs/research-paper.pdf",
+    fileName: "ComfortSense-Research-Paper.pdf",
+    available: false, // Change to true once uploaded
   },
   {
     title: "Final Report",
     desc: "Complete research dissertation, test results, and system documentation.",
     href: "/docs/final-report.pdf",
+    fileName: "ComfortSense-Final-Report.pdf",
+    available: false, // Change to true once uploaded
   },
 ];
 
-export const presentations = [
+/* PRESENTATIONS (PP1 READY, PP2 & FINAL RESERVED FOR UPLOAD) */
+export const presentations: DownloadItem[] = [
   {
     title: "Proposal Presentation",
     desc: "Problem framing, research objectives, and three-tier IoT design.",
     href: "/slides/proposal-slides.pdf",
+    fileName: "ComfortSense-Proposal-Slides.pdf",
+    available: true,
   },
   {
     title: "Progress Presentation 1",
     desc: "Sensor node setup, SHIA thermal pipeline, and initial testing.",
     href: "/slides/pp1-slides.pdf",
+    fileName: "ComfortSense-PP1-Slides.pdf",
+    available: true,
   },
   {
     title: "Progress Presentation 2",
     desc: "Acoustic calibration, XGBoost CO₂ forecasting, and mobile prototype.",
     href: "/slides/pp2-slides.pdf",
+    fileName: "ComfortSense-PP2-Slides.pdf",
+    available: false, // Change to true once uploaded
   },
   {
     title: "Final Presentation",
     desc: "Integrated system demo, evaluation metrics, and research outcomes.",
     href: "/slides/final-slides.pdf",
+    fileName: "ComfortSense-Final-Slides.pdf",
+    available: false, // Change to true once uploaded
   },
 ];
 
 export const gallery = [
-  { src: "/images/gallery/gallery-1.jpeg", caption: "Edge Sensor Node Prototyping" },
-  { src: "/images/gallery/gallery-2.jpeg", caption: "Lecture Hall Sensor Installation" },
-  { src: "/images/gallery/gallery-3.jpeg", caption: "ComfortSense Mobile Dashboard Testing" },
-  { src: "/images/gallery/gallery-4.jpeg", caption: "Thermal Occupancy Array Calibration" },
-  { src: "/images/gallery/gallery-5.jpeg", caption: "Acoustic Baseline Field Measurement" },
-  { src: "/images/gallery/gallery-6.jpeg", caption: "Team Review & System Integration" },
+  { src: "/images/gallery/gallery-1.jpg", caption: "Edge Sensor Node Prototyping" },
+  { src: "/images/gallery/gallery-2.jpg", caption: "Lecture Hall Sensor Installation" },
+  { src: "/images/gallery/gallery-3.jpg", caption: "ComfortSense Mobile Dashboard Testing" },
+  { src: "/images/gallery/gallery-4.jpg", caption: "Thermal Occupancy Array Calibration" },
+  { src: "/images/gallery/gallery-5.jpg", caption: "Acoustic Baseline Field Measurement" },
+  { src: "/images/gallery/gallery-6.jpg", caption: "Team Review & System Integration" },
 ];
 
 export interface TeamMember {
@@ -177,21 +240,21 @@ export const team: TeamMember[] = [
     role: "Research Team Member",
     bio: "Undergraduate, Faculty of Computing, Sri Lanka Institute of Information Technology (SLIIT), Malabe, Sri Lanka.",
     email: "it23347908@my.sliit.lk",
-    photo: "/images/team/chiranjeewa.jpg",
+    photo: "/images/team/chiranjeewa.jpeg",
   },
   {
     name: "Sihara Edirisinghe",
     role: "Research Team Member",
     bio: "Undergraduate, Faculty of Computing, Sri Lanka Institute of Information Technology (SLIIT), Malabe, Sri Lanka.",
     email: "it23416512@my.sliit.lk",
-    photo: "/images/team/sihara.jpg",
+    photo: "/images/team/sihara.jpeg",
   },
   {
     name: "Vinuja Mahakumbura",
     role: "Research Team Member",
     bio: "Undergraduate, Faculty of Computing, Sri Lanka Institute of Information Technology (SLIIT), Malabe, Sri Lanka.",
     email: "it23321472@my.sliit.lk",
-    photo: "/images/team/vinuja.jpg",
+    photo: "/images/team/vinuja.jpeg",
   },
   {
     name: "Nethna Oshad",
